@@ -1,0 +1,12 @@
+# .gitleaksignore — suppress historic Gitleaks findings for secrets that have
+# already been removed from the working tree and are pending history scrub.
+#
+# PS-1407 / PS-2522: leaked etcd mTLS client authentication private key.
+# The key + cert were deleted from HEAD and the sandbox backend migrated off
+# etcd (see PR #101). The key must still be rotated/revoked (assume compromise,
+# it is in public git history) and history scrubbed separately. These
+# fingerprints suppress re-detection of the now-removed files in past commits.
+43f8272c0b5f2754cd9e18513183ef34340bf1ca:maas-tf-scripts/certs/client.key:private-key:1
+a6d7e705304643b1830c65de1d7a473148804fe8:edge-tf-scripts/certs/client.key:private-key:1
+1b3633b2b8dd2cd11ad9b00940e456b35db4206d:sandbox/certs/client.key:private-key:1
+e91e4c865aaaa61fae9cb48fbfc49769588e1dc8:sandbox2/certs/client.key:private-key:1
